@@ -211,7 +211,8 @@ Mark each task `in_progress` when starting, `completed` when done.
 
 ```bash
 # Trivy - comprehensive scanner (CVEs, secrets, misconfigs)
-curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b /usr/local/bin
+# Pin to specific version — do NOT use latest (supply chain attack risk, see: TeamPCP/v0.69.4)
+curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b /usr/local/bin v0.69.3
 
 # Gitleaks - fast secret scanner
 apt-get install -y gitleaks || go install github.com/gitleaks/gitleaks/v8@latest
@@ -666,7 +667,7 @@ Tested with these versions (tool APIs may change):
 
 | Tool | Version | Install |
 |------|---------|---------|
-| Trivy | 0.50+ | `curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh \| sh` |
+| Trivy | 0.69.3 | `curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh \| sh -s -- -b /usr/local/bin v0.69.3` |
 | Gitleaks | 8.x | `apt install gitleaks` or `go install github.com/gitleaks/gitleaks/v8@latest` |
 | actionlint | 1.7+ | `go install github.com/rhysd/actionlint/cmd/actionlint@latest` |
 | zizmor | 0.x | `pip install zizmor` |
